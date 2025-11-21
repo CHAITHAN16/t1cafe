@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart - t1 Cafe</title>
+
+  <style>
+    body {
+      font-family: Poppins, sans-serif;
+      background: #faf7f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* HEADER */
+    header {
+      background: #824c4c;
+      padding: 15px;
+      text-align: center;
+      color: #fff;
+      font-size: 1.4rem;
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    h2 {
+      text-align: center;
+      color: #5D3E3E;
+      margin: 20px 0;
+    }
+
+    /* CART ITEMS */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      padding: 14px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      margin: 12px;
+    }
+
+    .cart-item img {
+      width: 70px;
+      height: 70px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-right: 12px;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty button {
+      padding: 5px 12px;
+      background: #FFC107;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* REMOVE BUTTON */
+    .remove-btn {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* TOTAL */
+    #total {
+      text-align: center;
+      margin: 20px;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    /* CHECKOUT BUTTON */
+    .checkout-btn {
+      width: 90%;
+      margin: 0 auto;
+      display: block;
+      padding: 14px;
+      background: #27ae60;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    /* MODAL BACKGROUND */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* POPUP BOX */
+    .modal {
+      background: #fff;
+      padding: 20px;
+      width: 90%;
+      max-width: 430px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      animation: popup .3s ease;
+    }
+
+    /* Animation */
+    @keyframes popup {
+      0% {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* INPUT FIELDS */
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      border-color: #FFC107;
+      outline: none;
+      box-shadow: 0 0 4px #ffc107a8;
+    }
+
+    /* RECEIPT STYLE */
+    .receipt-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+      margin-top: 10px;
+      font-size: 1rem;
+      line-height: 1.6;
+      border-left: 6px solid #FFC107;
+    }
+
+    /* SUCCESS BLAST */
+    .success-animation {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #27ae60;
+      margin-bottom: 15px;
+      animation: popSuccess .6s ease;
+    }
+
+    @keyframes popSuccess {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+
+      70% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>t1 Café – Cart</header>
+
+  <h2>Your Cart</h2>
+
+  <div id="cart-list"></div>
+
+  <div id="total">Total: ₹0</div>
+
+  <button class="checkout-btn" onclick="openCheckout()">Checkout</button>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="modal-bg hidden">
+    <div class="modal">
+      <h3 style="color:#5D3E3E;">Enter Your Details</h3>
+
+      <input type="text" id="cust-name" placeholder="Your Full Name">
+      <input type="tel" id="cust-phone" placeholder="Mobile Number" pattern="[0-9]{10}" maxlength="10"
+        oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+
+
+      <button class="checkout-btn" onclick="payNow()">Pay Now</button>
+    </div>
+  </div>
+
+  <!-- Invoice Modal -->
+  <div id="receipt-modal" class="modal-bg hidden">
+    <div class="modal">
+
+      <div class="success-animation">🎉 Order Confirmed 🎉</div>
+
+      <div id="receipt" class="receipt-box"></div>
+
+      <button class="checkout-btn" onclick="closeReceipt()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // RENDER CART
+    function renderCart() {
+      const list = document.getElementById('cart-list');
+      list.innerHTML = '';
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price * item.qty;
+
+        list.innerHTML += `
+      <div class='cart-item'>
+        <img src="${item.img}">
+        <div class="item-info">
+          <strong>${item.name}</strong><br>
+          ₹${item.price}
+        </div>
+        <div class='qty'>
+          <button onclick='changeQty(${index}, -1)'>-</button>
+          <span>${item.qty}</span>
+          <button onclick='changeQty(${index}, 1)'>+</button>
+        </div>
+        <button class='remove-btn' onclick='removeItem(${index})'>X</button>
+      </div>`;
+      });
+
+      document.getElementById('total').innerText = `Total: ₹${total}`;
+    }
+
+    // QUANTITY
+    function changeQty(index, value) {
+      cart[index].qty += value;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      save();
+      renderCart();
+    }
+
+    // REMOVE
+    function removeItem(index) {
+      cart.splice(index, 1);
+      save();
+      renderCart();
+    }
+
+    // SAVE
+    function save() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    // OPEN CHECKOUT
+    function openCheckout() {
+      if (cart.length === 0) return alert("Your cart is empty!");
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    // PAY NOW
+    function payNow() {
+      let name = document.getElementById('cust-name').value.trim();
+      let phone = document.getElementById('cust-phone').value.trim();
+
+      if (!name || !phone) return alert('Please fill both fields');
+
+      let orderNo = Math.floor(100000 + Math.random() * 900000);
+      let total = cart.reduce((a, b) => a + b.price * b.qty, 0);
+
+      let receiptHTML = `
+<b>Swapram's Café</b><br>
+<b>Order No:</b> ${orderNo}<br>
+<b>Name:</b> ${name}<br>
+<b>Phone:</b> ${phone}<br><br>
+<b>Items:</b><br>
+  `;
+
+      cart.forEach(i => {
+        receiptHTML += `${i.name} (x${i.qty}) - ₹${i.price * i.qty}<br>`;
+      });
+
+      receiptHTML += `<br><b>Total:</b> ₹${total}<br><b>Payment:</b> Successful ✔`;
+
+      document.getElementById('receipt').innerHTML = receiptHTML;
+
+      document.getElementById('checkout-modal').classList.add('hidden');
+      document.getElementById('receipt-modal').classList.remove('hidden');
+
+      cart = [];
+      save();
+      renderCart();
+    }
+
+    // CLOSE RECEIPT
+    function closeReceipt() {
+      document.getElementById('receipt-modal').classList.add('hidden');
+    }
+
+    cart = cart.map(i => ({ ...i, qty: i.qty || 1 }));
+    save();
+    renderCart();
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>t1 Cafe - Traditional South Indian Taste</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #faf7f2;
+            color: #333;
+        }
+
+        header {
+            background-color: #5D3E3E;
+            padding: 12px 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 18px;
+            margin: 0;
+        }
+
+        nav a {
+            color: #fff;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .hero {
+            background: linear-gradient(#5D3E3E, #704B4B);
+            padding: 30px 5vw;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero img {
+            width: 100px;
+            border-radius: 10px;
+        }
+
+        .cat-title {
+            font-size: 1.5rem;
+            color: #5D3E3E;
+            margin: 30px 0 15px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 18px;
+        }
+
+        .menu-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: .2s;
+        }
+
+        .menu-box:hover {
+            transform: scale(1.04);
+        }
+
+        .menu-box img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        h4 {
+            margin: 8px 0 4px;
+            color: #5D3E3E;
+        }
+
+        .price {
+            color: #E67E22;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .add-btn {
+            background: #FFC107;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* CONTACT SECTION */
+        .contact {
+            padding: 40px 5vw;
+            text-align: left;
+            background: #fff7ea;
+            margin-top: 40px;
+            border-top: 3px solid #FFC107;
+        }
+
+        .contact h2 {
+            text-align: center;
+            color: #5D3E3E;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background: #333;
+            color: #fff;
+            padding: 12px;
+            text-align: center;
+            margin-top: 0px;
+        }
+
+        @media (max-width:1100px) {
+            .menu-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width:800px) {
+            .menu-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width:500px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>t1 Cafe</h2>
+        <nav>
+            <ul>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="cart.html">Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <img src="swapram1.jpg">
+        <h1>t1 Cafe</h1>
+        <p>The era of traditional taste</p>
+    </div>
+
+    <section id="menu" style="padding:30px 5vw;">
+
+        <!-- BREAKFAST -->
+        <div class="cat-title">🥞 Breakfast</div>
+        <div class="menu-grid">
+
+            <div class="menu-box">
+                <img src="idli.jpg" />
+                <h4>Idli & Sambar</h4>
+                <p class="price">₹100</p>
+                <button class="add-btn" onclick="addToCart('Idli & Sambar',100,'idli.jpg')">Add</button>
+            </div>
+
+            <div class="menu-box">
+                <img src="plaindosa.jpg" />
+                <h4>Plain Dosa</h4>
+                <p class="price">₹120</p>
+                <button class="add-btn" onclick="addToCart('Plain Dosa',120,'plaindosa.jpg')">Add</button>
+            </div>
+
+            <div class="menu-box">
+                <img src="masaladosa.jpg" />
+                <h4>Masala Dosa</h4>
+                <p class="price">₹150</p>
+                <button class="add-btn" onclick="addToCart('Masala Dosa',150,'masaladosa.jpg')">Add</button>
+            </div>
+
+            <div class="menu-box">
+                <img src="vada.jpg" />
+                <h4>Vada (2 pcs)</h4>
+                <p class="price">₹110</p>
+                <button class="add-btn" onclick="addToCart('Vada',110,'vada.jpg')">Add</button>
+            </div>
+
+            <div class="menu-box">
+                <img src="upma.jpg" />
+                <h4>Upma</h4>
+                <p class="price">₹100</p>
+                <button class="add-btn" onclick="addToCart('Upma',100,'upma.jpg')">Add</button>
+            </div>
+
+        </div>
+
+        <!-- LUNCH -->
+        <div class="cat-title">🍛 Lunch / Meals</div>
+        <div class="menu-grid">
+
+            <div class="menu-box">
+                <img src="southindianthali.jpg" />
+                <h4>South Indian Thali</h4>
+                <p class="price">₹350</p>
+                <button class="add-btn"
+                    onclick="addToCart('South Indian Thali',350,'southindianthali.jpg')">Add</button>
+            </div>
+
+            <div class="menu-box">
+                <img src="minithali.jpg" />
+                <h4>Mini Thali</h4>
+                <p class="price">₹250</p>
+                <button class="add-btn" onclick="addToCart('Mini Thali',250,'minithali.jpg')">Add</button>
+            </div>
+
+            <div class="menu-box">
+                <img src="lemonrice.jpg" />
+                <h4>Lemon Rice</h4>
+                <p class="price">₹180</p>
+                <button class="add-btn" onclick="addToCart('Lemon Rice',180,'lemonrice.jpg')">Add</button>
+            </div>
+
+            <div class="menu-box">
+                <img src="vegbiriyani.jpg" />
+                <h4>Veg Biryani</h4>
+                <p class="price">₹450</p>
+                <button class="add-btn" onclick="addToCart('Veg Biryani',450,'vegbiriyani.jpg')">Add</button>
+            </div>
+
+        </div>
+
+        <!-- BEVERAGES & DESSERTS -->
+        <div class="cat-title">🥤 Beverages & Desserts</div>
+        <div class="menu-grid">
+
+            <div class="menu-box">
+                <img src="filtercoffee.jpg" />
+                <h4>Filter Coffee</h4>
+                <p class="price">₹100</p>
+                <button class="add-btn" onclick="addToCart('Filter Coffee',100,'filtercoffee.jpg')">Add</button>
+            </div>
+
+            <div class="menu-box">
+                <img src="sweetlassi.jpg" />
+                <h4>Sweet Lassi</h4>
+                <p class="price">₹150</p>
+                <button class="add-btn" onclick="addToCart('Sweet Lassi',150,'sweetlassi.jpg')">Add</button>
+            </div>
+
+            <div class="menu-box">
+                <img src="gulabjamun.jpg" />
+                <h4>Desserts</h4>
+                <p class="price">₹50</p>
+                <button class="add-btn" onclick="addToCart('Desserts',500,'gulabjamun.jpg')">Add</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact">
+        <h2>Get in Touch 📞</h2>
+
+        <p><strong>Address:</strong><br>
+            #123, Maruthi Nagar, Rajiv Marg,<br>
+            Food Hub, Bengaluru city - 516003</p>
+
+        <p><strong>Phone:</strong><br>
+            <a href="tel:+919876543210">+91 9876 543 210</a>
+        </p>
+
+        <p><strong>Email:</strong><br>
+            contact @t1 cafe.com</p>
+
+        <p><strong>Hours:</strong><br>
+            09:00 AM - 11:00 PM (Daily)</p>
+    </section>
+
+    <footer>
+        © 2025 t1 Cafe. All Rights Reserved.
+    </footer>
+
+    <script>
+        function addToCart(name, price, img) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push({ name, price, img, qty: 1 });
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(name + " added to cart");
+        }
+    </script>
+
+</body>
+
+</html>
